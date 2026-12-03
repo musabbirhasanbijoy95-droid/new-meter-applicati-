@@ -347,7 +347,6 @@ function showStep(index){
  document.getElementById('stepCount').textContent='ধাপ '+(currentStep+1)+' / '+stepGroups.length;
  document.getElementById('prevStep').disabled=currentStep===0;
  document.getElementById('nextStep').hidden=currentStep===stepGroups.length-1;
- document.querySelector('.step-controls').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function validateCurrentStep(){
  const fields=[...stepGroups[currentStep].querySelectorAll('input,select,textarea')].filter(el=>!el.disabled&&el.type!=='file');
