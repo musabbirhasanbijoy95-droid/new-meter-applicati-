@@ -234,6 +234,23 @@ footer{background:#071d38;color:#c8d7e7;padding:24px 0;font-size:13px}footer .co
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}nav{gap:10px}.nav{padding:10px 0}}
 @media(max-width:560px){.topbar .container{justify-content:center}.brand{font-size:15px}.logo{width:35px;height:39px}nav a{font-size:12px}.nav{align-items:flex-start}.hero{padding:40px 0}.grid{grid-template-columns:1fr}.field.wide{grid-column:auto}form{padding:13px}.group{padding:13px}.form-top{padding:15px}.tabs{padding:10px}.page-head h2{font-size:25px}}
 
+
+/* Eight-step guided application flow */
+.step-progress{padding:16px 22px 18px;background:#fff;border-bottom:1px solid var(--line)}
+.step-progress-top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px;font-weight:700;color:var(--navy);margin-bottom:9px}
+.step-progress-track{height:8px;background:#e8eff7;border-radius:99px;overflow:hidden}
+.step-progress-fill{height:100%;width:12.5%;background:linear-gradient(90deg,#145fc4,#28a9d6);border-radius:99px;transition:width .25s ease}
+.tabs a{border:1px solid transparent;cursor:pointer;transition:.2s}
+.tabs a.active{background:#e4f1ff;border-color:#9fc6ed;color:#104f98}
+#applicationForm .group{display:none}
+#applicationForm .group.active-step{display:block;animation:stepIn .22s ease}
+@keyframes stepIn{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.step-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 18px}
+.step-controls .btn{min-width:118px}
+.step-controls .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.step-controls .step-count{font-size:13px;color:var(--muted);font-weight:600}
+@media(max-width:560px){.step-progress{padding:13px 15px}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tabs a{text-align:center;padding:7px 5px;font-size:12px}.step-controls{display:grid;grid-template-columns:1fr 1fr}.step-controls .step-count{grid-column:1/-1;grid-row:1;text-align:center}.step-controls .btn{width:100%;min-width:0}}
+
 </style>
 </head>
 <body>
@@ -246,6 +263,7 @@ footer{background:#071d38;color:#c8d7e7;padding:24px 0;font-size:13px}footer .co
 <div class="form-shell">
 <div class="form-top"><div><h3>আবেদনকারীর তথ্য</h3><p>অনুগ্রহ করে সঠিক তথ্য দিয়ে ফরম পূরণ করুন</p></div><span>ধাপ ১–৮</span></div>
 <div class="tabs"><a href="#applicant">আবেদনকারী</a><a href="#site-address">সংযোগ স্থলের ঠিকানা</a><a href="#contact-address">যোগাযোগের ঠিকানা</a><a href="#permanent-address">স্থায়ী ঠিকানা</a><a href="#connection">সংযোগ</a><a href="#geo">ভৌগোলিক তথ্য</a><a href="#attachments">সংযুক্তি</a><a href="#misc">বিবিধ</a></div>
+<div class="step-progress" aria-live="polite"><div class="step-progress-top"><span id="stepTitle">ধাপ ১: আবেদনকারী</span><span id="stepNumber">১ / ৮</span></div><div class="step-progress-track"><div class="step-progress-fill" id="stepProgressFill"></div></div></div>
 <form id="applicationForm">
 <fieldset class="group" id="applicant"><legend>১. আবেদনকারী</legend><p class="group-note">পিবিএস অফিস ও আবেদনকারীর ব্যক্তিগত তথ্য</p><div class="grid">
 <div class="field"><label>পিবিএস আবেদনকারী <span class="req">*</span></label><select name="pbs" required><option value="">--নির্বাচন--</option><option>রাজশাহী পল্লী বিদ্যুৎ সমিতি-১</option><option>রাজশাহী পল্লী বিদ্যুৎ সমিতি-২</option><option>অন্যান্য</option></select></div>
@@ -298,6 +316,7 @@ footer{background:#071d38;color:#c8d7e7;padding:24px 0;font-size:13px}footer .co
 <div class="field"><label>অন্যান্য সংযুক্তি</label><input type="file" name="otherFiles" accept="image/*,.pdf" multiple></div>
 </div><p class="hint">গুরুত্বপূর্ণ: এই সংস্করণে ফাইল সার্ভারে আপলোড বা স্থায়ীভাবে সংরক্ষিত হয় না। WhatsApp-এ পাঠানোর আগে প্রয়োজন হলে ফাইল নিজে সংযুক্ত করুন।</p></fieldset>
 <fieldset class="group" id="misc"><legend>৮. বিবিধ</legend><div class="grid"><div class="field"><label>বিশেষ মন্তব্য</label><textarea name="comments" placeholder="অতিরিক্ত কোনো তথ্য থাকলে লিখুন"></textarea></div><div class="field"><label>আবেদনের তারিখ</label><input name="applicationDate" type="date" id="applicationDate"></div></div><div class="notice">এটি একটি বেসরকারি সহায়তা ফরম। এখানে NID/ব্যক্তিগত তথ্য দেওয়ার আগে গোপনীয়তার বিষয়টি বিবেচনা করুন। সরকারি আবেদন ও ফি সংশ্লিষ্ট পল্লী বিদ্যুৎ অফিসের মাধ্যমে যাচাই করুন।</div><label class="checkline"><input type="checkbox" name="consent" required> প্রদত্ত তথ্য যাচাই করেছি এবং WhatsApp-এ পাঠাতে সম্মত। <span class="req">*</span></label></fieldset>
+<div class="step-controls"><button type="button" class="btn secondary" id="prevStep" disabled>← আগের ধাপ</button><span class="step-count" id="stepCount">ধাপ ১ / ৮</span><button type="button" class="btn" id="nextStep">পরের ধাপ →</button></div>
 <div class="actions"><button type="reset" class="btn secondary">ফরম মুছুন</button><button type="submit" class="btn">আবেদন করুন — WhatsApp-এ পাঠান</button></div><p class="status" id="status" role="status" aria-live="polite"></p>
 </form></div>
 </div></section>
@@ -312,6 +331,34 @@ footer{background:#071d38;color:#c8d7e7;padding:24px 0;font-size:13px}footer .co
 <a class="float-wa" href="https://wa.me/8801312266873" aria-label="WhatsApp-এ যোগাযোগ">◉</a>
 <script>
 const form=document.getElementById('applicationForm');
+
+const stepGroups=[...form.querySelectorAll('fieldset.group')];
+const stepTabs=[...document.querySelectorAll('.tabs a')];
+let currentStep=0;
+const stepNames=['আবেদনকারী','সংযোগ স্থলের ঠিকানা','যোগাযোগের ঠিকানা','স্থায়ী ঠিকানা','সংযোগ ও লোড','ভৌগোলিক তথ্য','সংযুক্তি','বিবিধ'];
+function showStep(index){
+ currentStep=Math.max(0,Math.min(index,stepGroups.length-1));
+ stepGroups.forEach((group,i)=>{group.classList.toggle('active-step',i===currentStep);group.setAttribute('aria-hidden',i===currentStep?'false':'true');});
+ stepTabs.forEach((tab,i)=>{tab.classList.toggle('active',i===currentStep);if(i===currentStep)tab.setAttribute('aria-current','step');else tab.removeAttribute('aria-current');});
+ const progress=Math.round(((currentStep+1)/stepGroups.length)*100);
+ document.getElementById('stepProgressFill').style.width=progress+'%';
+ document.getElementById('stepTitle').textContent='ধাপ '+(currentStep+1)+': '+stepNames[currentStep];
+ document.getElementById('stepNumber').textContent=(currentStep+1)+' / '+stepGroups.length;
+ document.getElementById('stepCount').textContent='ধাপ '+(currentStep+1)+' / '+stepGroups.length;
+ document.getElementById('prevStep').disabled=currentStep===0;
+ document.getElementById('nextStep').hidden=currentStep===stepGroups.length-1;
+ document.querySelector('.step-controls').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function validateCurrentStep(){
+ const fields=[...stepGroups[currentStep].querySelectorAll('input,select,textarea')].filter(el=>!el.disabled&&el.type!=='file');
+ for(const field of fields){if(!field.checkValidity()){field.reportValidity();field.focus();return false;}}
+ return true;
+}
+document.getElementById('nextStep').addEventListener('click',()=>{if(validateCurrentStep())showStep(currentStep+1);});
+document.getElementById('prevStep').addEventListener('click',()=>showStep(currentStep-1));
+stepTabs.forEach((tab,index)=>tab.addEventListener('click',e=>{e.preventDefault();if(index>currentStep&&!validateCurrentStep())return;showStep(index);}));
+showStep(0);
+
 const siteNames={siteDistrict:'siteDistrict',siteUpazila:'siteUpazila',siteUnion:'siteUnion',sitePost:'sitePost',siteVillage:'siteVillage'};
 function copyAddress(target){const pairs=target==='contact'?['District','Upazila','Union','Post','Village']:['District','Upazila','Union','Post','Village'];pairs.forEach(part=>{const from=form.elements['site'+part],to=form.elements[target+part];if(to)to.value=from.value;});}
 document.getElementById('copyContact').addEventListener('change',e=>{if(e.target.checked)copyAddress('contact');});
@@ -323,7 +370,7 @@ function bindRow(row){row.querySelectorAll('.watts,.quantity').forEach(el=>el.ad
 bindRow(rows.rows[0]);
 document.getElementById('addRow').addEventListener('click',()=>{const tr=document.createElement('tr');tr.innerHTML='<td><input aria-label="ইলেকট্রিক আইটেম" placeholder="ইলেকট্রিক আইটেম"></td><td><input class="watts" type="number" min="0" value="0" aria-label="লোড ওয়াট"></td><td><input class="quantity" type="number" min="0" value="1" aria-label="সংখ্যা"></td><td class="rowTotal">0</td><td><button type="button" class="btn secondary removeRow">বাদ দিন</button></td>';rows.appendChild(tr);bindRow(tr);recalc();});
 document.getElementById('applicationDate').value=new Date().toISOString().slice(0,10);
-form.addEventListener('reset',()=>setTimeout(recalc,0));
-form.addEventListener('submit',e=>{e.preventDefault();const data=new FormData(form);const lines=['নতুন সংযোগের আবেদন-সহায়তা ফরম'];for(const [key,value] of data.entries()){if(value instanceof File){if(value.name)lines.push(key+': '+value.name);}else if(key!=='consent'&&String(value).trim())lines.push(key+': '+value);}lines.push('মোট সংযুক্ত লোড: '+document.getElementById('totalWatts').textContent+' ওয়াট ('+document.getElementById('totalKw').textContent+' কি.ও.)');lines.push('দ্রষ্টব্য: এটি সরকারি আবেদন জমা নয়।');const msg=lines.join('\n');document.getElementById('status').textContent='WhatsApp খোলা হচ্ছে। তথ্য যাচাই করে নিজে Send করুন। সংযুক্ত ফাইলগুলো চ্যাটে আলাদাভাবে যুক্ত করতে হতে পারে।';window.open('https://wa.me/8801312266873?text='+encodeURIComponent(msg),'_blank','noopener');});
+form.addEventListener('reset',()=>setTimeout(()=>{recalc();showStep(0);},0));
+form.addEventListener('submit',e=>{e.preventDefault();const invalid=[...form.querySelectorAll('input,select,textarea')].find(el=>!el.disabled&&!el.checkValidity());if(invalid){const group=invalid.closest('fieldset.group');if(group)showStep(stepGroups.indexOf(group));invalid.reportValidity();invalid.focus();return;}const data=new FormData(form);const lines=['নতুন সংযোগের আবেদন-সহায়তা ফরম'];for(const [key,value] of data.entries()){if(value instanceof File){if(value.name)lines.push(key+': '+value.name);}else if(key!=='consent'&&String(value).trim())lines.push(key+': '+value);}lines.push('মোট সংযুক্ত লোড: '+document.getElementById('totalWatts').textContent+' ওয়াট ('+document.getElementById('totalKw').textContent+' কি.ও.)');lines.push('দ্রষ্টব্য: এটি সরকারি আবেদন জমা নয়।');const msg=lines.join('\n');document.getElementById('status').textContent='WhatsApp খোলা হচ্ছে। তথ্য যাচাই করে নিজে Send করুন। সংযুক্ত ফাইলগুলো চ্যাটে আলাদাভাবে যুক্ত করতে হতে পারে।';window.open('https://wa.me/8801312266873?text='+encodeURIComponent(msg),'_blank','noopener');});
 </script>
 </body></html>
