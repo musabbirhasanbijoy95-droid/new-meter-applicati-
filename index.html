@@ -268,11 +268,17 @@ footer{background:#071d38;color:#c8d7e7;padding:24px 0;font-size:13px}footer .co
 @media(max-width:900px){.photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.photo-gallery{grid-template-columns:1fr 1fr;gap:10px}.photo-card{border-radius:13px}.photo-card img{height:135px}.photo-card-body{padding:10px}.photo-card h3{font-size:14px}.photo-card p{font-size:12px}.photo-credit{font-size:10px}}
 
+
+/* Mobile navigation and accessibility improvements */
+.menu-toggle{display:none;border:1px solid #d8e4f0;background:#fff;color:#12375f;border-radius:10px;padding:9px 12px;font:inherit;font-weight:700;cursor:pointer}
+.menu-toggle:focus-visible,nav a:focus-visible,.btn:focus-visible{outline:3px solid #48b9e6;outline-offset:3px}
+@media(max-width:820px){.nav{position:relative}.menu-toggle{display:inline-flex;align-items:center;gap:7px}header .nav nav#mainNav{display:none;position:absolute;top:calc(100% - 1px);left:0;right:0;padding:14px;background:#fff;border:1px solid #e1e9f2;border-radius:0 0 16px 16px;box-shadow:0 18px 35px rgba(8,35,70,.13);flex-direction:column;align-items:stretch;gap:6px}header .nav nav#mainNav.is-open{display:flex}header .nav nav#mainNav a{display:block!important;padding:10px 12px;border-radius:9px}header .nav nav#mainNav a:hover{background:#f1f6fc}header .nav nav#mainNav a.btn{text-align:center}}
+@media(min-width:821px){.menu-toggle{display:none!important}}
 </style>
 </head>
 <body>
 <div class="topbar"><div class="container"><span>⚡ নতুন বিদ্যুৎ মিটার আবেদন সংক্রান্ত সহায়তা</span><span>রাজশাহী এলাকার গ্রাহকদের জন্য</span></div></div>
-<header><div class="container nav"><a class="brand" href="#"><img class="logo reb-logo" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/BREB_Logo.svg" alt="বাংলাদেশ পল্লী বিদ্যুতায়ন বোর্ডের লোগো"><span>নিউ মিটার অ্যাপ্লিকেশন</span></a><nav><a href="#services">সেবাসমূহ</a><a href="#documents">প্রয়োজনীয় কাগজপত্র</a><a href="#apply">আবেদন</a><a href="#contact" class="btn">যোগাযোগ করুন</a></nav></div></header>
+<header><div class="container nav"><a class="brand" href="#"><img class="logo reb-logo" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/BREB_Logo.svg" alt="বাংলাদেশ পল্লী বিদ্যুতায়ন বোর্ডের লোগো"><span>নিউ মিটার অ্যাপ্লিকেশন</span></a><button class="menu-toggle" id="menuToggle" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="মেনু খুলুন">☰ <span>মেনু</span></button><nav id="mainNav"><a href="#services">সেবাসমূহ</a><a href="#documents">প্রয়োজনীয় কাগজপত্র</a><a href="#gallery">ছবির গ্যালারি</a><a href="#apply">আবেদন</a><a href="#contact" class="btn">যোগাযোগ করুন</a></nav></div></header>
 <main>
 <section class="hero"><div class="container hero-grid"><div class="hero-copy"><span class="eyebrow">✦ নতুন মিটার আবেদন-সহায়তা</span><h1>নতুন বিদ্যুৎ সংযোগের পথে <span class="accent">সহজ শুরু</span></h1><p>আবাসিক, বাণিজ্যিক বা শিল্প সংযোগ—আপনার প্রাথমিক তথ্য দিন, প্রয়োজনীয় কাগজপত্র সম্পর্কে জানুন এবং WhatsApp-এ যোগাযোগ শুরু করুন।</p><div class="hero-actions"><a class="btn light" href="#apply">আবেদন-সহায়তা নিন　↗</a><a class="btn outline" href="#services" style="color:white;border-color:#ffffff66">সেবাগুলো দেখুন</a></div><div class="hero-points"><span><i>✓</i> সহজ অনলাইন ফরম</span><span><i>✓</i> মোবাইল উপযোগী</span><span><i>✓</i> সরাসরি যোগাযোগ</span></div></div></div></div></section>
 <section class="section soft apply-section" id="apply"><div class="container">
@@ -321,5 +327,14 @@ if(files.length&&navigator.share&&navigator.canShare){try{const data={title:'ন
 statusBox.textContent=files.length?'WhatsApp খুলবে। নিরাপত্তার কারণে নির্বাচিত ফাইল স্বয়ংক্রিয়ভাবে যুক্ত নাও হতে পারে—চ্যাটে পেপারক্লিপ/Attach দিয়ে ফাইলগুলো আলাদাভাবে যুক্ত করুন।':'WhatsApp খুলবে। তথ্য যাচাই করে Send চাপুন।';
 window.location.href='https://wa.me/8801312266873?text='+encodeURIComponent(message);
 });
+
+// Accessible responsive navigation
+const menuToggle=document.getElementById('menuToggle');
+const mainNav=document.getElementById('mainNav');
+if(menuToggle&&mainNav){
+ menuToggle.addEventListener('click',()=>{const open=mainNav.classList.toggle('is-open');menuToggle.setAttribute('aria-expanded',String(open));menuToggle.setAttribute('aria-label',open?'মেনু বন্ধ করুন':'মেনু খুলুন');menuToggle.firstChild.textContent=open?'✕ ':'☰ ';});
+ mainNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{mainNav.classList.remove('is-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','মেনু খুলুন');menuToggle.firstChild.textContent='☰ ';}));
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'){mainNav.classList.remove('is-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','মেনু খুলুন');menuToggle.firstChild.textContent='☰ ';}});
+}
 </script>
 </body></html>
