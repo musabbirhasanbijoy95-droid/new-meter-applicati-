@@ -256,6 +256,19 @@ footer{background:#071d38;color:#c8d7e7;padding:24px 0;font-size:13px}footer .co
 .owner-photo-wrap{display:flex;justify-content:center;align-items:center;margin:0 auto 24px;padding:8px}
 .owner-photo{display:block;width:min(100%,380px);height:auto;max-height:460px;object-fit:contain;object-position:center;border-radius:14px;border:5px solid #fff;box-shadow:0 12px 32px rgba(9,38,74,.18);outline:2px solid #dce9f6}
 
+/* Passport-size village scenery gallery below the application form */
+.village-mini-gallery{margin:26px 0 4px;padding:18px;background:linear-gradient(145deg,#f0f8f1,#f5f9ff);border:1px solid #e1eee3;border-radius:18px}
+.village-gallery-heading{text-align:center;margin-bottom:14px}
+.village-gallery-heading span{font-size:12px;font-weight:700;color:#25814d}
+.village-gallery-heading h3{margin:3px 0 0;font-size:19px;color:#173d2a}
+.village-mini-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.village-mini-grid figure{position:relative;overflow:hidden;margin:0;border-radius:11px;aspect-ratio:3/4;background:#dceadd}
+.village-mini-grid img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.village-mini-grid figure:hover img{transform:scale(1.05)}
+.village-mini-grid figcaption{position:absolute;inset:auto 0 0;padding:22px 6px 7px;color:#fff;font-size:11px;font-weight:600;line-height:1.3;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+@media(max-width:900px){.village-mini-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.village-mini-gallery{padding:12px}.village-mini-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.village-mini-grid figcaption{font-size:11px}.village-gallery-heading h3{font-size:17px}}
+
 /* Photo gallery */
 .photo-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .photo-card{overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 32px rgba(9,38,74,.07);transition:transform .22s ease,box-shadow .22s ease}
@@ -297,6 +310,16 @@ footer{background:#071d38;color:#c8d7e7;padding:24px 0;font-size:13px}footer .co
 <div class="full"><label for="details">অতিরিক্ত তথ্য (ঐচ্ছিক)</label><textarea id="details" placeholder="প্রয়োজন হলে বিস্তারিত লিখুন"></textarea></div>
 <div class="full"><button class="btn green" type="submit">WhatsApp-এ আবেদন পাঠান　➜</button><p class="hint">WhatsApp খোলার পর তথ্য যাচাই করে Send চাপুন। ফাইল শেয়ার সমর্থিত না হলে WhatsApp চ্যাটে আলাদাভাবে ফাইল সংযুক্ত করুন।</p><p id="status" class="hint" role="status"></p></div>
 </form></div>
+<div class="village-mini-gallery" aria-label="গ্রামবাংলার প্রাকৃতিক দৃশ্য">
+  <div class="village-gallery-heading"><span>গ্রামবাংলার সৌন্দর্য</span><h3>প্রকৃতি, মানুষ ও গ্রামের জীবন</h3></div>
+  <div class="village-mini-grid">
+    <figure><img src="https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-moishatuaup-comilla/2024/12/33f83b636c03430c99c8e902b6c45353.jpg" alt="গ্রামের পুকুর ও জলজ প্রকৃতি" loading="lazy" decoding="async"><figcaption>গ্রামের পুকুর</figcaption></figure>
+    <figure><img src="https://www.terrain.org/place/29/p7lsm_img_1/fullsize/15_fs.jpg" alt="বাংলাদেশের সবুজ ধানক্ষেত" loading="lazy" decoding="async"><figcaption>সবুজ ধানক্ষেত</figcaption></figure>
+    <figure><img src="https://teachers.gov.bd/shared/blog_image/2025/December/02/1764645088692e58e0583d7.webp" alt="গ্রামের নদীতে জাল দিয়ে মাছ ধরা" loading="lazy" decoding="async"><figcaption>নদীতে মাছ ধরা</figcaption></figure>
+    <figure><img src="https://cdn.jagonews24.com/media/imgAllNew/BG/2023March/rain-mpm8kybohbzow1b-20260526121538.jpg" alt="গ্রামের কাঁচা রাস্তায় শিশুদের খেলাধুলা" loading="lazy" decoding="async"><figcaption>গ্রামের শিশুদের খেলাধুলা</figcaption></figure>
+    <figure><img src="https://images.unsplash.com/photo-1655117947624-2fc27195a873?auto=format&fit=crop&w=700&q=80" alt="সবুজ মাঠের পাশে গ্রামের মেঠোপথ" loading="lazy" decoding="async"><figcaption>গ্রামের মেঠোপথ</figcaption></figure>
+    <figure><img src="https://www.rcdhakaelite.org/uploads/frontend/projects/WhatsApp%20Image%202022-06-18%20at%2011.09.07%20PM.jpeg" alt="গ্রামীণ পরিবেশে গাছের চারা রোপণ" loading="lazy" decoding="async"><figcaption>গাছের চারা রোপণ</figcaption></figure>
+  </div>
 </div>
 </div></section>
 <section class="section" id="services"><div class="container"><div class="section-head"><span class="kicker">আমাদের সহায়তা</span><h2>আপনার প্রয়োজন অনুযায়ী সংযোগ</h2><p>নতুন মিটার আবেদন সম্পর্কে প্রাথমিক তথ্য ও যোগাযোগ সহায়তা।</p></div><div class="grid3"><article class="card"><div class="service-icon">🏡</div><h3>আবাসিক সংযোগ</h3><p>বাসাবাড়ির নতুন বিদ্যুৎ মিটার আবেদনের প্রাথমিক সহায়তা।</p></article><article class="card"><div class="service-icon">🏬</div><h3>বাণিজ্যিক সংযোগ</h3><p>দোকান, অফিস ও ব্যবসা প্রতিষ্ঠানের সংযোগের তথ্য।</p></article><article class="card"><div class="service-icon">🏭</div><h3>শিল্প সংযোগ</h3><p>শিল্প প্রতিষ্ঠানের নতুন সংযোগ বিষয়ে প্রাথমিক দিকনির্দেশনা।</p></article></div></div></section>
