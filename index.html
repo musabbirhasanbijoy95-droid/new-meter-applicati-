@@ -255,6 +255,19 @@ footer{background:#071d38;color:#c8d7e7;padding:24px 0;font-size:13px}footer .co
 /* Owner photo above the application form */
 .owner-photo-wrap{display:flex;justify-content:center;align-items:center;margin:0 auto 24px;padding:8px}
 .owner-photo{display:block;width:min(100%,380px);height:auto;max-height:460px;object-fit:contain;object-position:center;border-radius:14px;border:5px solid #fff;box-shadow:0 12px 32px rgba(9,38,74,.18);outline:2px solid #dce9f6}
+
+/* Photo gallery */
+.photo-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.photo-card{overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 32px rgba(9,38,74,.07);transition:transform .22s ease,box-shadow .22s ease}
+.photo-card:hover{transform:translateY(-5px);box-shadow:0 20px 42px rgba(9,38,74,.13)}
+.photo-card img{display:block;width:100%;height:210px;object-fit:cover}
+.photo-card-body{padding:15px 16px 17px}
+.photo-card h3{font-size:17px;color:var(--navy);margin:0 0 4px}
+.photo-card p{font-size:13px;color:var(--muted);margin:0;line-height:1.6}
+.photo-credit{display:inline-block;margin-top:8px;font-size:11px;color:#6b829b;text-decoration:underline}
+@media(max-width:900px){.photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.photo-gallery{grid-template-columns:1fr 1fr;gap:10px}.photo-card{border-radius:13px}.photo-card img{height:135px}.photo-card-body{padding:10px}.photo-card h3{font-size:14px}.photo-card p{font-size:12px}.photo-credit{font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -280,6 +293,16 @@ footer{background:#071d38;color:#c8d7e7;padding:24px 0;font-size:13px}footer .co
 </form></div>
 </div></section>
 <section class="section" id="services"><div class="container"><div class="section-head"><span class="kicker">আমাদের সহায়তা</span><h2>আপনার প্রয়োজন অনুযায়ী সংযোগ</h2><p>নতুন মিটার আবেদন সম্পর্কে প্রাথমিক তথ্য ও যোগাযোগ সহায়তা।</p></div><div class="grid3"><article class="card"><div class="service-icon">🏡</div><h3>আবাসিক সংযোগ</h3><p>বাসাবাড়ির নতুন বিদ্যুৎ মিটার আবেদনের প্রাথমিক সহায়তা।</p></article><article class="card"><div class="service-icon">🏬</div><h3>বাণিজ্যিক সংযোগ</h3><p>দোকান, অফিস ও ব্যবসা প্রতিষ্ঠানের সংযোগের তথ্য।</p></article><article class="card"><div class="service-icon">🏭</div><h3>শিল্প সংযোগ</h3><p>শিল্প প্রতিষ্ঠানের নতুন সংযোগ বিষয়ে প্রাথমিক দিকনির্দেশনা।</p></article></div></div></section>
+
+<section class="section" id="gallery"><div class="container">
+<div class="section-head"><span class="kicker">ছবিতে বিদ্যুৎ সংযোগ</span><h2>কাজ ও সংযোগের কিছু ছবি</h2><p>বাসাবাড়ি, বিদ্যুৎ অবকাঠামো ও বৈদ্যুতিক কাজের কিছু উদাহরণ</p></div>
+<div class="photo-gallery">
+<article class="photo-card"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Traditional_mud_house_with_corrugated_metal_roof_in_Bangladesh.jpg/960px-Traditional_mud_house_with_corrugated_metal_roof_in_Bangladesh.jpg" alt="বাংলাদেশের গ্রামীণ বাড়ির দেয়ালে বিদ্যুৎ মিটার" loading="lazy" decoding="async"><div class="photo-card-body"><h3>বাসাবাড়ির মিটার</h3><p>গ্রামীণ বাড়িতে বিদ্যুৎ মিটার ও সংযোগ</p><a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:Traditional_mud_house_with_corrugated_metal_roof_in_Bangladesh.jpg" target="_blank" rel="noopener noreferrer">ছবি: A S M Jobaer · CC BY-SA 4.0</a></div></article>
+<article class="photo-card"><img src="https://images.pexels.com/photos/12894638/pexels-photo-12894638.jpeg?cs=srgb&dl=pexels-md-shakil-4162903-12894638.jpg&fm=jpg" alt="বাংলাদেশের ধানক্ষেতের পাশে বাড়ি ও বিদ্যুতের সঞ্চালন টাওয়ার" loading="lazy" decoding="async"><div class="photo-card-body"><h3>গ্রামীণ বিদ্যুৎ</h3><p>গ্রামাঞ্চলে বিদ্যুৎ অবকাঠামো ও বসতি</p><a class="photo-credit" href="https://www.pexels.com/photo/a-house-on-an-agricultural-land-12894638/" target="_blank" rel="noopener noreferrer">ছবি: Md. Shakil · Pexels</a></div></article>
+<article class="photo-card"><img src="https://images.pexels.com/photos/14614016/pexels-photo-14614016.jpeg?cs=srgb&dl=pexels-trinh-tr-n-191284110-14614016.jpg&fm=jpg" alt="নিরাপত্তা সরঞ্জাম পরে বৈদ্যুতিক যন্ত্রে কাজ করছেন দুই কর্মী" loading="lazy" decoding="async"><div class="photo-card-body"><h3>বিদ্যুৎকর্মীর কাজ</h3><p>নিরাপত্তা মেনে বৈদ্যুতিক যন্ত্র পরীক্ষা</p><a class="photo-credit" href="https://www.pexels.com/photo/men-working-with-electrical-wires-14614016/" target="_blank" rel="noopener noreferrer">ছবি: Trinh Trần · Pexels</a></div></article>
+<article class="photo-card"><img src="https://images.pexels.com/photos/257736/pexels-photo-257736.jpeg?cs=srgb&dl=pexels-pixabay-257736.jpg&fm=jpg" alt="সার্কিট ব্রেকার ও বৈদ্যুতিক তারের কাজ" loading="lazy" decoding="async"><div class="photo-card-body"><h3>বৈদ্যুতিক সংযোগ</h3><p>সুইচবোর্ড ও সার্কিটের কাজের উদাহরণ</p><a class="photo-credit" href="https://www.pexels.com/photo/electrician-fixing-an-opened-switchboard-257736/" target="_blank" rel="noopener noreferrer">ছবি: Pixabay · Pexels</a></div></article>
+</div></div></section>
+
 <section class="section soft"><div class="container"><div class="section-head"><span class="kicker">সহজ তিনটি ধাপ</span><h2>যেভাবে যোগাযোগ করবেন</h2><p>কয়েকটি সহজ ধাপে আপনার প্রাথমিক তথ্য পাঠান।</p></div><div class="steps"><article class="step"><div class="num">০১</div><h3>ফরম পূরণ করুন</h3><p class="muted">নাম, মোবাইল নম্বর, জন্ম তারিখ, সংযোগের ধরন ও ঠিকানা লিখুন।</p></article><article class="step"><div class="num">০২</div><h3>কাগজপত্র প্রস্তুত রাখুন</h3><p class="muted">প্রযোজ্য কাগজপত্রের ছবি বা PDF নির্বাচন করুন।</p></article><article class="step"><div class="num">০৩</div><h3>WhatsApp-এ পাঠান</h3><p class="muted">WhatsApp খুললে তথ্য যাচাই করে নিজে Send চাপুন।</p></article></div></div></section>
 <section class="section" id="documents"><div class="container"><div class="section-head"><span class="kicker">আগে থেকে প্রস্তুতি</span><h2>প্রয়োজনীয় কাগজপত্র</h2><p>আবেদনের আগে প্রযোজ্য কাগজপত্রগুলো প্রস্তুত রাখুন।</p></div><div class="docs"><div class="docpanel"><h3>কাগজপত্রের তালিকা</h3><ul class="doclist"><li><span class="check">✓</span><span>জাতীয় পরিচয়পত্র (NID)</span></li><li><span class="check">✓</span><span>ছবি ১ কপি</span></li><li><span class="check">✓</span><span>জমির খতিয়ান/দলিলের কপি</span></li><li><span class="check">✓</span><span>পূর্বের কোনো বকেয়া না থাকার প্রমাণপত্র (প্রযোজ্য ক্ষেত্রে)</span></li><li><span class="check">✓</span><span>আর্থিং রডের মেমো (প্রযোজ্য ক্ষেত্রে)</span></li></ul></div><div><div class="docpanel"><h3>আবেদনের আগে জেনে নিন</h3><p class="muted">সংযোগের ধরন, এলাকা ও সংশ্লিষ্ট অফিসের নিয়ম অনুযায়ী কাগজপত্র বা শর্ত ভিন্ন হতে পারে।</p><div class="notice">সরকারি ফি, নিয়ম, প্রয়োজনীয় কাগজপত্র ও আবেদন পদ্ধতি সংশ্লিষ্ট পল্লী বিদ্যুৎ অফিস থেকে যাচাই করে নিন। কাউকে ব্যক্তিগত বা আর্থিক তথ্য দেওয়ার আগে পরিচয় নিশ্চিত করুন।</div></div></div></div></div></section>
 
