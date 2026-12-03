@@ -256,19 +256,6 @@ footer{background:#071d38;color:#c8d7e7;padding:24px 0;font-size:13px}footer .co
 .owner-photo-wrap{display:flex;justify-content:center;align-items:center;margin:0 auto 24px;padding:8px}
 .owner-photo{display:block;width:min(100%,380px);height:auto;max-height:460px;object-fit:contain;object-position:center;border-radius:14px;border:5px solid #fff;box-shadow:0 12px 32px rgba(9,38,74,.18);outline:2px solid #dce9f6}
 
-/* Small village scenery gallery below the application form */
-.village-mini-gallery{margin:28px 0 4px;padding:18px;background:linear-gradient(145deg,#f0f8f1,#f5f9ff);border:1px solid #e1eee3;border-radius:18px}
-.village-gallery-heading{text-align:center;margin-bottom:13px}
-.village-gallery-heading span{font-size:12px;font-weight:700;color:#25814d}
-.village-gallery-heading h3{margin:2px 0 0;font-size:19px;color:#173d2a}
-.village-mini-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.village-mini-grid figure{position:relative;overflow:hidden;margin:0;border-radius:12px;aspect-ratio:4/3;background:#dceadd}
-.village-mini-grid img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}
-.village-mini-grid figure:hover img{transform:scale(1.06)}
-.village-mini-grid figcaption{position:absolute;inset:auto 0 0;padding:20px 7px 7px;color:white;font-size:12px;font-weight:600;line-height:1.3;background:linear-gradient(transparent,rgba(0,0,0,.72))}
-@media(max-width:700px){.village-mini-gallery{padding:12px}.village-mini-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.village-mini-grid figcaption{font-size:11px}}
-@media(max-width:420px){.village-mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.village-gallery-heading h3{font-size:17px}}
-
 /* Photo gallery */
 .photo-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .photo-card{overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 32px rgba(9,38,74,.07);transition:transform .22s ease,box-shadow .22s ease}
@@ -310,15 +297,6 @@ footer{background:#071d38;color:#c8d7e7;padding:24px 0;font-size:13px}footer .co
 <div class="full"><label for="details">অতিরিক্ত তথ্য (ঐচ্ছিক)</label><textarea id="details" placeholder="প্রয়োজন হলে বিস্তারিত লিখুন"></textarea></div>
 <div class="full"><button class="btn green" type="submit">WhatsApp-এ আবেদন পাঠান　➜</button><p class="hint">WhatsApp খোলার পর তথ্য যাচাই করে Send চাপুন। ফাইল শেয়ার সমর্থিত না হলে WhatsApp চ্যাটে আলাদাভাবে ফাইল সংযুক্ত করুন।</p><p id="status" class="hint" role="status"></p></div>
 </form></div>
-<div class="village-mini-gallery" aria-label="গ্রামবাংলার প্রাকৃতিক দৃশ্য">
-  <div class="village-gallery-heading"><span>গ্রামবাংলার সৌন্দর্য</span><h3>প্রকৃতি, মানুষ ও গ্রামের জীবন</h3></div>
-  <div class="village-mini-grid">
-    <figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Natural_village_pond.JPG?width=900" alt="সবুজ গাছপালায় ঘেরা গ্রামের পুকুর" loading="lazy" decoding="async"><figcaption>সবুজে ঘেরা গ্রামের পুকুর</figcaption></figure>
-    <figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rainy_Village_of_Bangladesh.jpg?width=900" alt="গ্রামের জলাভূমিতে মাছ ধরছে এক শিশু" loading="lazy" decoding="async"><figcaption>গ্রামের জলাশয়ে মাছ ধরা</figcaption></figure>
-    <figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Football_in_the_village_of_Bangladesh.jpg?width=900" alt="বাংলাদেশের গ্রামে শিশুদের ফুটবল খেলা" loading="lazy" decoding="async"><figcaption>স্কুল মাঠে খেলাধুলা</figcaption></figure>
-    <figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Community_leader_helps_plant_a_lemon_tree_using_used_toilet_bag_as_fertilizer_(3683082357).jpg?width=900" alt="গ্রামীণ পরিবেশে গাছের চারা রোপণ" loading="lazy" decoding="async"><figcaption>গাছের চারা রোপণ</figcaption></figure>
-    <figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Village_pond_and_green_tree_scenery.jpg?width=900" alt="গ্রামের খাল বিল ও সবুজ গাছপালার প্রাকৃতিক দৃশ্য" loading="lazy" decoding="async"><figcaption>খাল-বিল ও সবুজ প্রকৃতি</figcaption></figure>
-  </div>
 </div>
 </div></section>
 <section class="section" id="services"><div class="container"><div class="section-head"><span class="kicker">আমাদের সহায়তা</span><h2>আপনার প্রয়োজন অনুযায়ী সংযোগ</h2><p>নতুন মিটার আবেদন সম্পর্কে প্রাথমিক তথ্য ও যোগাযোগ সহায়তা।</p></div><div class="grid3"><article class="card"><div class="service-icon">🏡</div><h3>আবাসিক সংযোগ</h3><p>বাসাবাড়ির নতুন বিদ্যুৎ মিটার আবেদনের প্রাথমিক সহায়তা।</p></article><article class="card"><div class="service-icon">🏬</div><h3>বাণিজ্যিক সংযোগ</h3><p>দোকান, অফিস ও ব্যবসা প্রতিষ্ঠানের সংযোগের তথ্য।</p></article><article class="card"><div class="service-icon">🏭</div><h3>শিল্প সংযোগ</h3><p>শিল্প প্রতিষ্ঠানের নতুন সংযোগ বিষয়ে প্রাথমিক দিকনির্দেশনা।</p></article></div></div></section>
